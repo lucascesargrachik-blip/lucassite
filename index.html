@@ -1,0 +1,1074 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuiabá — Coração do Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #0a6e56;
+    --verde-claro: #1d9e75;
+    --verde-xp: #e1f5ee;
+    --laranja: #c45c1a;
+    --laranja-claro: #f0874d;
+    --areia: #f7f2e8;
+    --terra: #3d2b1a;
+    --branco: #fdfcf8;
+    --cinza: #7a7570;
+    --sombra: rgba(10,50,30,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--branco);
+    color: var(--terra);
+    overflow-x: hidden;
+  }
+
+  
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: flex-end;
+    background: var(--terra);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(29,158,117,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 20% 80%, rgba(196,92,26,0.15) 0%, transparent 55%),
+      linear-gradient(160deg, #0d1f18 0%, #1b3226 40%, #24190e 100%);
+  }
+
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px);
+  }
+
+  .hero-sun {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f0874d 0%, #c45c1a 50%, transparent 72%);
+    opacity: 0.55;
+    filter: blur(2px);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.55; }
+    50% { transform: scale(1.08); opacity: 0.7; }
+  }
+
+  .hero-rings {
+    position: absolute;
+    top: calc(8% - 40px);
+    right: calc(12% - 40px);
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(240,135,77,0.2);
+    animation: expand 3s ease-in-out infinite;
+  }
+  .hero-rings::after {
+    content: '';
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    border: 1px solid rgba(240,135,77,0.1);
+    animation: expand 3s ease-in-out infinite 1s;
+  }
+  @keyframes expand {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  .hero-content {
+    position: relative;
+    padding: 0 6vw 8vh;
+    width: 100%;
+    animation: slideUp 1s ease 0.2s both;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--laranja-claro);
+    border: 1px solid rgba(240,135,77,0.4);
+    padding: 6px 14px;
+    border-radius: 40px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 9vw, 110px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--verde-claro);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  .hero-scroll {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: rgba(255,255,255,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--laranja-claro);
+    animation: slide 2s ease-in-out infinite;
+  }
+  @keyframes slide { 0% { left: -100%; } 100% { left: 100%; } }
+
+  .hero-coords {
+    position: absolute;
+    top: 50%;
+    right: 6vw;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.2);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+  }
+
+  
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    mix-blend-mode: normal;
+  }
+
+  nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(13,31,24,0.7), transparent);
+    pointer-events: none;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+    position: relative;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--verde-claro); font-style: italic; }
+
+  .nav-links {
+    display: flex; gap: 32px;
+    list-style: none;
+    position: relative;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--laranja-claro); }
+
+  
+  section { padding: 100px 6vw; }
+
+  .section-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--verde);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--terra);
+  }
+
+  
+  .gastro {
+    background: var(--terra);
+    color: var(--areia);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gastro::before {
+    content: 'GASTRONOMIA';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(80px, 14vw, 160px);
+    font-weight: 900;
+    color: rgba(255,255,255,0.025);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.03em;
+  }
+
+  .gastro .section-tag { color: var(--laranja-claro); }
+  .gastro .section-tag::before { background: var(--laranja-claro); }
+
+  .gastro h2 { color: #fff; }
+
+  .gastro-intro {
+    font-size: 16px;
+    color: rgba(247,242,232,0.65);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-top: 20px;
+  }
+
+  .gastro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .prato-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    cursor: pointer;
+  }
+
+  .prato-card:first-child { aspect-ratio: 3/5; }
+
+  .prato-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: block;
+    background: #1a2e22;
+  }
+
+  .prato-card:hover .prato-img { transform: scale(1.06); }
+
+  .prato-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(13,20,14,0.88) 0%, rgba(13,20,14,0.1) 55%, transparent 100%);
+  }
+
+  .prato-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 28px 24px;
+  }
+
+  .prato-num {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--laranja-claro);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .prato-nome {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .prato-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.4s;
+    opacity: 0;
+  }
+
+  .prato-card:hover .prato-desc { max-height: 80px; opacity: 1; }
+
+  .rota-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(29,158,117,0.15);
+    border: 1px solid rgba(29,158,117,0.3);
+    color: var(--verde-claro);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 40px;
+    margin-top: 40px;
+  }
+
+  .rota-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--verde-claro);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  
+  .criativa {
+    background: var(--areia);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .criativa-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .criativa-visual {
+    position: relative;
+  }
+
+  .criativa-main-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #c8b89a;
+    display: block;
+  }
+
+  .criativa-accent {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    width: 55%;
+    aspect-ratio: 1;
+    border: 3px solid var(--verde);
+    border-radius: 4px;
+    z-index: -1;
+  }
+
+  .criativa-float {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    background: var(--laranja);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    padding: 12px 18px;
+    border-radius: 4px;
+    max-width: 160px;
+    line-height: 1.4;
+    box-shadow: 0 8px 24px rgba(196,92,26,0.3);
+  }
+
+  .criativa-content h2 { margin-bottom: 24px; }
+
+  .criativa-desc {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #5a4535;
+    margin-bottom: 40px;
+  }
+
+  .eventos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .evento-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    border-left: 3px solid var(--verde);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .evento-item:hover { transform: translateX(4px); box-shadow: 4px 4px 20px rgba(0,0,0,0.08); }
+
+  .evento-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    background: var(--verde-xp);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .evento-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--terra);
+    margin-bottom: 4px;
+  }
+
+  .evento-text { font-size: 13px; color: var(--cinza); line-height: 1.6; }
+
+  
+  .artesanato-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .chip {
+    background: var(--verde-xp);
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 40px;
+    letter-spacing: 0.05em;
+  }
+
+  
+  .natureza {
+    background: var(--verde);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .natureza::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40%;
+    background: linear-gradient(to top, rgba(4,52,44,0.5), transparent);
+    pointer-events: none;
+  }
+
+  .natureza .section-tag { color: rgba(255,255,255,0.5); }
+  .natureza .section-tag::before { background: rgba(255,255,255,0.4); }
+  .natureza h2 { color: #fff; margin-bottom: 12px; }
+
+  .natureza-intro {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    line-height: 1.85;
+    margin-bottom: 64px;
+  }
+
+  .parques-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .parque-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s, background 0.3s;
+  }
+  .parque-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.12); }
+
+  .parque-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    background: rgba(0,0,0,0.2);
+    display: block;
+  }
+
+  .parque-body { padding: 20px; }
+
+  .parque-tipo {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 8px;
+  }
+
+  .parque-nome {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+    line-height: 1.1;
+  }
+
+  .parque-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+
+  .parque-tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--verde-claro);
+    border: 1px solid rgba(29,158,117,0.4);
+    padding: 4px 10px;
+    border-radius: 40px;
+  }
+
+  .chapada-banner {
+    margin-top: 40px;
+    padding: 36px 40px;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .chapada-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-style: italic;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .chapada-text p { font-size: 14px; color: rgba(255,255,255,0.55); max-width: 480px; }
+
+  .chapada-dist {
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .chapada-km {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--laranja-claro);
+    line-height: 1;
+  }
+
+  .chapada-km-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+
+  
+  footer {
+    background: var(--terra);
+    padding: 50px 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .footer-brand em { color: var(--verde-claro); font-style: italic; }
+
+  .footer-tagline {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-top: 6px;
+  }
+
+  .footer-coords {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.1em;
+    text-align: right;
+  }
+
+  
+  .img-placeholder {
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.15);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .img-placeholder-dark {
+    background: linear-gradient(135deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.04) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(0,0,0,0.2);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  
+  .prato-placeholder-1 { background: linear-gradient(145deg, #2a1a0e, #4d2d15); }
+  .prato-placeholder-2 { background: linear-gradient(145deg, #0d2e28, #154d3e); }
+  .prato-placeholder-3 { background: linear-gradient(145deg, #1e1408, #3d2a10); }
+
+  
+  .artesanato-ph { background: linear-gradient(145deg, #c8b09c, #a88b72); }
+
+  
+  .parque-ph-1 { background: linear-gradient(145deg, #1a3d1a, #2d6b2d); }
+  .parque-ph-2 { background: linear-gradient(145deg, #0d3320, #16613b); }
+  .parque-ph-3 { background: linear-gradient(145deg, #0a2e40, #125472); }
+
+  
+  @media (max-width: 900px) {
+    .gastro-grid { grid-template-columns: 1fr 1fr; }
+    .prato-card:first-child { grid-column: 1/-1; aspect-ratio: 16/9; }
+    .criativa-layout { grid-template-columns: 1fr; gap: 48px; }
+    .parques-grid { grid-template-columns: 1fr; }
+    .chapada-banner { flex-direction: column; text-align: center; }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 70px 5vw; }
+    .gastro-grid { grid-template-columns: 1fr; }
+    .prato-card:first-child { aspect-ratio: 4/3; }
+  }
+
+  
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  
+  .peixe-deco {
+    position: absolute;
+    right: 6vw;
+    top: 40px;
+    opacity: 0.06;
+  }
+</style>
+</head>
+<body>
+
+
+<nav>
+  <a class="nav-logo" href="#">Cuiabá<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#gastronomia">Gastronomia</a></li>
+    <li><a href="#criativa">Cultura</a></li>
+    <li><a href="#natureza">Natureza</a></li>
+  </ul>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-sun"></div>
+  <div class="hero-rings"></div>
+
+  
+  <svg class="peixe-deco" width="320" height="200" viewBox="0 0 320 200" fill="none">
+    <path d="M20 100 C60 40, 180 20, 260 100 C180 180, 60 160, 20 100Z" stroke="white" stroke-width="1.5" fill="none"/>
+    <ellipse cx="255" cy="100" rx="14" ry="14" stroke="white" stroke-width="1.5" fill="none"/>
+    <path d="M260 88 L285 70 L280 100 L285 130 L260 112" stroke="white" stroke-width="1.5" fill="none"/>
+    <circle cx="230" cy="90" r="3" fill="white" opacity="0.6"/>
+  </svg>
+
+  <span class="hero-coords">15°35′46″S 56°05′57″O — Mato Grosso</span>
+
+  <div class="hero-content">
+    <div class="hero-tag">Coração do Brasil</div>
+    <h1>Cuiabá<br><em>Viva</em></h1>
+    <p class="hero-sub">Mato Grosso · Pantanal · Brasil Central</p>
+    <a href="#gastronomia" class="hero-scroll">
+      <span class="scroll-line"></span>
+      Explorar
+    </a>
+  </div>
+</section>
+
+
+<section class="gastro" id="gastronomia">
+  <div class="fade-in">
+    <div class="section-tag">01 — Turismo Gastronômico</div>
+    <h2>Sabores do<br>Pantanal</h2>
+    <p class="gastro-intro">
+      Dos rios abundantes às mesas cuiabanas, a culinária regional celebra ingredientes únicos do Cerrado e do Pantanal. Cada prato é uma narrativa viva do Mato Grosso.
+    </p>
+    <div class="rota-badge">
+      <span class="rota-dot"></span>
+      Rota do Peixe — Cuiabá
+    </div>
+  </div>
+
+  <div class="gastro-grid fade-in">
+    
+    <div class="prato-card">
+      <div class="prato-img prato-placeholder-1" style="height:100%;">
+        
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;opacity:0.5">
+          <ellipse cx="150" cy="260" rx="120" ry="40" fill="#8B4513" opacity="0.6"/>
+          <ellipse cx="150" cy="250" rx="110" ry="36" fill="#A0522D" opacity="0.8"/>
+          <circle cx="150" cy="230" r="90" fill="#CD853F" opacity="0.7"/>
+          <ellipse cx="150" cy="220" rx="70" ry="30" fill="#DEB887" opacity="0.9"/>
+          <circle cx="130" cy="210" r="15" fill="#8B6914" opacity="0.8"/>
+          <circle cx="160" cy="215" r="12" fill="#8B6914" opacity="0.8"/>
+          <circle cx="145" cy="200" r="10" fill="#8B6914" opacity="0.8"/>
+          <ellipse cx="150" cy="225" rx="50" ry="20" fill="#C8A46E" opacity="0.6"/>
+          <path d="M110 210 Q150 195 190 210" stroke="#6B8E23" stroke-width="2" fill="none" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="prato-overlay"></div>
+      <div class="prato-info">
+        <div class="prato-num">01 · Prato típico</div>
+        <div class="prato-nome">Maria Isabel</div>
+        <div class="prato-desc">Arroz cozido na gordura com carne seca desfiada e temperos do cerrado. Prato humilde e rico, símbolo da identidade cuiabana.</div>
+      </div>
+    </div>
+
+    
+    <div class="prato-card">
+      <div class="prato-img prato-placeholder-2" style="height:100%;">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;opacity:0.5">
+          <rect x="60" y="150" width="180" height="160" rx="8" fill="#3d2b1a" opacity="0.6"/>
+          <ellipse cx="150" cy="150" rx="90" ry="30" fill="#5d3a1a" opacity="0.8"/>
+          <path d="M70 190 Q150 170 230 190 L220 280 Q150 300 80 280 Z" fill="#8B4513" opacity="0.7"/>
+          <path d="M90 200 Q150 185 210 200" stroke="#F4A460" stroke-width="3" fill="none" opacity="0.8"/>
+          <path d="M85 215 Q150 200 215 215" stroke="#F4A460" stroke-width="2.5" fill="none" opacity="0.7"/>
+          <path d="M88 230 Q150 215 212 230" stroke="#DEB887" stroke-width="2" fill="none" opacity="0.6"/>
+          <circle cx="110" cy="260" r="8" fill="#FFD700" opacity="0.7"/>
+          <circle cx="185" cy="258" r="7" fill="#FFD700" opacity="0.7"/>
+          <path d="M120 170 L130 130 L140 170" stroke="#228B22" stroke-width="2" fill="none" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="prato-overlay"></div>
+      <div class="prato-info">
+        <div class="prato-num">02 · Peixe do Pantanal</div>
+        <div class="prato-nome">Ventrecha<br>de Pacu</div>
+        <div class="prato-desc">Corte nobre grelhado na brasa com defumação natural e acompanhamento de farofa de banana da terra.</div>
+      </div>
+    </div>
+
+    
+    <div class="prato-card">
+      <div class="prato-img prato-placeholder-3" style="height:100%;">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;opacity:0.45">
+          <ellipse cx="150" cy="280" rx="100" ry="25" fill="#2d1a08" opacity="0.8"/>
+          <path d="M80 200 Q150 100 220 200 Q200 280 150 290 Q100 280 80 200Z" fill="#4A2C0A" opacity="0.8"/>
+          <path d="M90 210 Q150 120 210 210" fill="#6B3E1A" opacity="0.6"/>
+          <circle cx="150" cy="185" r="35" fill="#8B5E2A" opacity="0.7"/>
+          <path d="M115 195 Q150 150 185 195" stroke="#C8922A" stroke-width="2" fill="none" opacity="0.8"/>
+          <circle cx="135" cy="175" r="6" fill="#FFB347" opacity="0.7"/>
+          <circle cx="165" cy="178" r="5" fill="#FFB347" opacity="0.7"/>
+          <circle cx="150" cy="168" r="4" fill="#FFB347" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="prato-overlay"></div>
+      <div class="prato-info">
+        <div class="prato-num">03 · Tradição</div>
+        <div class="prato-nome">Caldo de<br>Piranha</div>
+        <div class="prato-desc">Caldo picante e aromático servido em cuia, preparado com piranha do Pantanal e ervas nativas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="criativa" id="criativa">
+  <div class="section-tag fade-in">02 — Economia Criativa</div>
+
+  <div class="criativa-layout">
+    <div class="criativa-visual fade-in">
+      
+      <div class="criativa-main-img artesanato-ph" style="display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 280 350" xmlns="http://www.w3.org/2000/svg" style="width:80%;height:80%">
+         
+          <ellipse cx="140" cy="80" rx="90" ry="25" fill="#8B6914" opacity="0.7"/>
+          <path d="M50 80 Q50 200 140 230 Q230 200 230 80" fill="#A0782A" opacity="0.6"/>
+          <path d="M70 90 Q70 190 140 215 Q210 190 210 90" fill="#B8892E" opacity="0.5"/>
+          
+          <path d="M55 100 Q140 115 225 100" stroke="#6B4F14" stroke-width="2" fill="none" opacity="0.7"/>
+          <path d="M55 120 Q140 135 225 120" stroke="#6B4F14" stroke-width="2" fill="none" opacity="0.7"/>
+          <path d="M58 140 Q140 155 222 140" stroke="#6B4F14" stroke-width="2" fill="none" opacity="0.7"/>
+          <path d="M62 160 Q140 175 218 160" stroke="#6B4F14" stroke-width="2" fill="none" opacity="0.7"/>
+          <path d="M68 180 Q140 195 212 180" stroke="#6B4F14" stroke-width="2" fill="none" opacity="0.6"/>
+          <path d="M78 200 Q140 213 202 200" stroke="#6B4F14" stroke-width="2" fill="none" opacity="0.5"/>
+         
+          <path d="M80 80 Q60 40 100 35 Q120 32 130 55" stroke="#8B6914" stroke-width="3" fill="none"/>
+          <path d="M200 80 Q220 40 180 35 Q160 32 150 55" stroke="#8B6914" stroke-width="3" fill="none"/>
+          
+          <text x="140" y="300" text-anchor="middle" font-family="Georgia" font-size="11" fill="#5a3a1a" opacity="0.5" letter-spacing="3">ARTESANATO MATO-GROSSENSE</text>
+        </svg>
+      </div>
+      <div class="criativa-accent"></div>
+      <div class="criativa-float">Mãos que contam a história do Pantanal</div>
+    </div>
+
+    <div class="criativa-content fade-in">
+      <h2>Arte &<br>Tradição Viva</h2>
+      <p class="criativa-desc">
+        A economia criativa de Cuiabá pulsa nas mãos dos artesãos, nas toadas do Siriri e no ritmo profundo do Cururu. Uma cultura que resiste, celebra e se renova a cada geração.
+      </p>
+
+      <div class="eventos-list">
+        <div class="evento-item">
+          <div class="evento-icon">🎭</div>
+          <div>
+            <div class="evento-titulo">Siriri</div>
+            <div class="evento-text">Dança tradicional cuiabana com saias coloridas, bastões e violinos. Manifestação cultural de origem luso-brasileira presente em festas populares.</div>
+          </div>
+        </div>
+
+        <div class="evento-item">
+          <div class="evento-icon">🎵</div>
+          <div>
+            <div class="evento-titulo">Cururu</div>
+            <div class="evento-text">Gênero musical poético-religioso, com violão e viola de cocho. Cantado em forma de desafio, é Patrimônio Imaterial do Brasil.</div>
+          </div>
+        </div>
+
+        <div class="evento-item">
+          <div class="evento-icon">🧺</div>
+          <div>
+            <div class="evento-titulo">Artesanato Regional</div>
+            <div class="evento-text">Cestaria em buriti, cerâmica indígena, bijuterias com sementes do cerrado e bordados com motivos da fauna pantaneira.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="artesanato-chips">
+        <span class="chip">Viola de Cocho</span>
+        <span class="chip">Cerâmica</span>
+        <span class="chip">Cestaria Buriti</span>
+        <span class="chip">Bordado</span>
+        <span class="chip">Sementes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="natureza" id="natureza">
+  <div class="fade-in">
+    <div class="section-tag">03 — Natureza e Lazer</div>
+    <h2>Verde que<br>transborda</h2>
+    <p class="natureza-intro">
+      Cuiabá é abraçada por parques urbanos que preservam o cerrado e a Chapada dos Guimarães, a poucos quilômetros, oferece um dos cenários mais dramáticos do Brasil Central.
+    </p>
+  </div>
+
+  <div class="parques-grid fade-in">
+    
+    <div class="parque-card">
+      <div class="parque-img parque-ph-1" style="display:flex;align-items:center;justify-content:center;height:180px;">
+        <svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="280" height="160" fill="#1a3d1a"/>
+          <circle cx="60" cy="70" r="40" fill="#2d6b2d" opacity="0.8"/>
+          <circle cx="100" cy="55" r="30" fill="#3a7a3a" opacity="0.7"/>
+          <circle cx="140" cy="65" r="45" fill="#2d6b2d" opacity="0.8"/>
+          <circle cx="200" cy="50" r="38" fill="#3a7a3a" opacity="0.7"/>
+          <circle cx="250" cy="70" r="32" fill="#2d6b2d" opacity="0.8"/>
+          <rect x="0" y="110" width="280" height="50" fill="#1a2e0a"/>
+          <path d="M0 110 Q70 90 140 110 Q210 130 280 110 L280 160 L0 160Z" fill="#223a12" opacity="0.8"/>
+          <rect x="55" y="85" width="10" height="40" fill="#4a3000" opacity="0.6"/>
+          <rect x="135" y="75" width="10" height="45" fill="#4a3000" opacity="0.6"/>
+          <rect x="195" y="78" width="8" height="42" fill="#4a3000" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="parque-body">
+        <div class="parque-tipo">Parque Urbano</div>
+        <div class="parque-nome">Mãe Bonifácia</div>
+        <div class="parque-desc">340 hectares de cerrado preservado no coração da cidade. Trilhas, nascentes e diversidade de fauna e flora nativas.</div>
+        <span class="parque-tag">340 ha · Trilhas</span>
+      </div>
+    </div>
+
+    
+    <div class="parque-card">
+      <div class="parque-img parque-ph-2" style="display:flex;align-items:center;justify-content:center;height:180px;">
+        <svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="280" height="160" fill="#0d3320"/>
+          <path d="M0 90 Q70 60 140 80 Q210 100 280 70 L280 160 L0 160Z" fill="#0a4a2a" opacity="0.8"/>
+          <path d="M0 100 Q60 75 120 90 Q180 105 280 80 L280 160 L0 160Z" fill="#1a7a4a" opacity="0.5"/>
+          <ellipse cx="80" cy="70" rx="50" ry="20" fill="#1a9a5a" opacity="0.4"/>
+          <ellipse cx="200" cy="60" rx="40" ry="16" fill="#1a9a5a" opacity="0.3"/>
+          <circle cx="140" cy="55" r="25" fill="#0d7a40" opacity="0.6"/>
+          <circle cx="90" cy="50" r="18" fill="#0d7a40" opacity="0.5"/>
+          <circle cx="195" cy="48" r="20" fill="#0d7a40" opacity="0.5"/>
+          <path d="M30 130 Q80 115 140 125 Q200 135 250 120" stroke="#2dbf7a" stroke-width="1.5" fill="none" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="parque-body">
+        <div class="parque-tipo">Parque Urbano</div>
+        <div class="parque-nome">Parque das Águas</div>
+        <div class="parque-desc">Lagos, espelhos d'água e vegetação ripária. Espaço de contemplação, pesca esportiva e lazer para toda a família.</div>
+        <span class="parque-tag">Lagos · Lazer</span>
+      </div>
+    </div>
+
+    
+    <div class="parque-card">
+      <div class="parque-img parque-ph-3" style="display:flex;align-items:center;justify-content:center;height:180px;">
+        <svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="280" height="160" fill="#0a2e40"/>
+          <path d="M0 80 L60 40 L100 55 L150 20 L200 50 L240 35 L280 55 L280 160 L0 160Z" fill="#125472" opacity="0.8"/>
+          <path d="M0 90 L60 55 L100 68 L150 35 L200 62 L240 48 L280 65 L280 160 L0 160Z" fill="#1a6a8a" opacity="0.6"/>
+          <path d="M0 120 Q70 100 140 115 Q210 130 280 105 L280 160 L0 160Z" fill="#0d2a3a" opacity="0.9"/>
+          
+          <path d="M155 25 L152 50 L158 70 L154 100" stroke="white" stroke-width="2" opacity="0.3"/>
+          <path d="M153 25 L150 55 L154 75 L151 105" stroke="white" stroke-width="1.5" opacity="0.2"/>
+          <ellipse cx="153" cy="108" rx="12" ry="5" fill="white" opacity="0.15"/>
+          
+          <circle cx="235" cy="30" r="20" fill="#FFD700" opacity="0.2"/>
+        </svg>
+      </div>
+      <div class="parque-body">
+        <div class="parque-tipo">Patrimônio Natural</div>
+        <div class="parque-nome">Chapada dos Guimarães</div>
+        <div class="parque-desc">Considerada o coração geodésico da América do Sul. Cachoeiras, formações rochosas e mirantes de tirar o fôlego.</div>
+        <span class="parque-tag">65 km de Cuiabá</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapada-banner fade-in">
+    <div class="chapada-text">
+      <h3>A Chapada te chama</h3>
+      <p>A apenas uma hora de Cuiabá, o Parque Nacional da Chapada dos Guimarães oferece uma das paisagens mais impressionantes do Brasil, com o Véu de Noiva, o Mirante da Cidade de Pedra e trilhas inesquecíveis.</p>
+    </div>
+    <div class="chapada-dist">
+      <div class="chapada-km">65</div>
+      <div class="chapada-km-label">km de Cuiabá</div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div>
+    <div class="footer-brand">Cuiabá<em>.</em></div>
+    <div class="footer-tagline">Coração do Brasil — Mato Grosso</div>
+  </div>
+  <div class="footer-coords">
+    15°35′46″S · 56°05′57″O<br>
+    Capital do Mato Grosso desde 1818
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
